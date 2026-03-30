@@ -1,0 +1,1294 @@
+@charset "UTF-8";
+
+/* cssはHTMLでつけた名前（class）{ で始まって　プロトコル（marginとか）: 値; で終わる　
+名前は .名前　.が無いと認識しない */
+
+/* 全体の初期設定 */
+body {
+  margin: 0;/* ページ全体（上下左右）の余白を無くす */
+  font-family: "Noto Serif JP", serif;/* フォントの設定 Googleの日本語フォント 日本語フォントが無いときの代わりのフォント */
+  color: #333;/* フォントの色 */
+  line-height: 1.7;/* 行の間の隙間　普通のサイトなら1.7でいいと思う */
+  background-color:  #fff;
+}
+
+
+.inner {
+  max-width: none;
+  margin: 0 auto;
+}
+/*=================================
+画像の上の線を消す
+=================================*/
+/* ヘッダー */
+.header {
+  background-color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;/*  スクロールしたときにヘッダーが上になって隠れないように表示させてる positionとかがないと使えない */
+}
+
+.header-inner {
+  display: flex;/* 文字の並びの設定 フレックスボックスを使うという宣言 このままでも横になる*/
+  /* flex-direction: を使うとほかの並びにできる 間隔の調整とかほかの調整もできる */
+  justify-content: flex-start;/* ヘッダーの中の位置調整 この場合は両端に合わせる だからロゴが左端で、ナビが右端になっている */
+  align-items: center;/* flexボックスの中の縦の位置 */
+  padding: 10px 10px;/* 上下の余白 */
+}
+
+.header .nav-list {
+  flex-wrap: nowrap;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.logo {
+  margin-left: 20px;
+}
+
+.logo img {
+  height: 60px;/* ロゴの大きさ */
+}
+
+.nav-list {
+  list-style: none;/* ・を無くす */
+  display: flex;
+  margin-left: auto;
+}
+
+.nav-list li {
+  position: relative;/* 位置の調整用 位置を調整するときはこの下にtop: 1px;とかで調整する */
+  display: flex;
+  align-items: center;
+}
+
+/* 縦線を入れる */
+.nav-list li:not(:last-child)::after {
+  content: "｜";
+  position: relative; /* 位置の調整用 位置を調整するときはこの下にtop: 1px;とかで調整する */
+  margin: 0 10px; 
+  color: #002850;
+  font-weight: normal;
+  line-height: 1;     /* 縦位置ズレ防止 */
+}
+/*============================
+fontと色を変える
+============================*/
+.nav-list a {
+  text-decoration: none;
+  color: #000000;
+  font-weight: bold;
+  transition: 0.3s;
+}
+/*===========================
+色を変える
+==========================*/
+.nav-list a:hover {
+  color: #062e4b;
+}
+
+.header .nav-contact a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 15px;
+  background-color: #002850;
+  color: #fff;
+  border-radius: 13px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+  margin-left: 10px;
+
+  height: 30px;
+}
+
+.header .nav-contact a span {
+  position: relative;
+  top: 1px;
+}
+
+.header .nav-contact a:hover {
+  background-color: #ffffff;
+  border: 1px solid #002850;
+  color: #002850;
+}
+
+/* メインビジュアル */
+.main-visual01 img {
+  width: 100%;  /* 横幅100%で表示させる */
+  height: auto;  /* 拡大縮小してもautoなら画像が崩れない */
+  display: block;  /* blockにすると画像の下に余白が出ないからきれいに見える */
+}
+
+.main-visual02 img {
+  width: 55%;
+  height: auto;
+  display: block;
+  margin: 60px auto 60px;
+}
+
+/* ==================================================
+   Infomation（新着情報）
+   ================================================== */
+section.top-section.top_news {
+  background-color: #002850;
+  color: #fff;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.ttl-en {
+  font-size: 40px;
+  color: #fff;
+}
+
+section.top-section.top_news h2 {
+  color: #fff;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+section.top-section.top_news .section-contents {
+  display: inline-block;
+  text-align: left;
+  max-width: 700px;
+  width: 90%;
+}
+
+.list-01 {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/*=========================
+.list_01_item::afterを作って
+下の線を自由に伸ばすようにする
+=========================*/
+.list_01_item {
+  padding: 12px 0;
+  position: relative;
+}
+
+.list_01_item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 1px;
+  background: #fff;
+  transform: scaleX(1.3);
+  transform-origin: left;
+}
+
+.list_01_link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.list_01_link:hover {
+  opacity: 0.8;
+}
+/*========================
+文字の色と形を変える
+========================*/
+.cat_label {
+  background: #f39800;
+  color: #fff;
+  font-weight: bold;
+  padding: 2px 20px;
+  border-radius: 30px;
+  font-size: 15px;
+}
+
+.time {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.list_01_ttl {
+  font-size: 15px;
+}
+
+.taC {
+  text-align: center;
+}
+
+.btntype01 {
+  display: inline-block;
+  background: #ffffff;
+  color: #002850;
+  text-decoration: none;
+  position: relative;
+
+  text-align: center;
+  margin-top: 40px; /* ← 好きな量に調整 */
+
+  padding: 8px 60px;
+  border-radius: opx; /* 横長の●形 */
+
+  font-weight: 600;
+  letter-spacing: 0.05em;
+
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btntype01::after {
+  content: ">";
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  line-height: 20px;
+  font-size: 15px;                                  
+  color: #002850;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 60%;
+}
+
+.btntype01:hover::after {
+  border-color: #fff;
+  color: #fff;
+}  
+
+.btntype01:hover {
+  background-color: #002850;
+  color: #fff;
+  border: 2px solid #fff;
+}
+/*=============================
+fontを変える
+=============================*/
+.media {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 100px;
+  max-width: 1200px;
+  margin: 20px auto 0;
+}
+
+.top_catch_sec h2 {
+  font-size: 25px;
+  font-weight: 700;
+  color: #002850;
+}
+
+.top_catch_sec h2.catch_title {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+
+  text-align: left;
+
+  position: relative;
+  font-size: clamp(20px, 4vw, 60px);
+  letter-spacing: -0.05em;
+}
+
+.catch_title::before {
+  content: "";
+  width: 1.7em;
+  height: 1.7em;
+  background: #002850;
+  border-radius: 50%;
+
+  margin-right: 0.3em;
+  position: static;
+  transform: none;
+}
+
+/*===============================
+隠れてるから出す
+===============================*/
+.top_catch_sec h2.catch_title span.text {
+  position: relative;
+  top: -5px;
+}
+
+.media_content_wrap {
+  position: relative;
+  padding: 30px;
+  width: 90%;
+  margin-top: -50px;
+  z-index: 2;
+}
+/*===========================
+影の位置を少し変える
+===========================*/
+.media_content_wrap::before {
+  content: "";
+  position: absolute;
+  top: 120px;
+  left: 0;
+  right: 0;
+  height: 280px;
+  background: #fff;
+  box-shadow: 4px 4px 4px rgba(0,0,0,0.1);
+  z-index: -1;
+}
+
+.media_content_wrap .content {
+  margin-top: -20px;
+}
+
+
+.media .media_content_wrap:nth-child(n+3) {
+  margin-top: -200px;
+}
+/*===========================
+POINTと数字の位置調整をする
+===========================*/
+.point {
+  font-size: 40px;
+  font-weight: bold;
+  color: #f39800;
+  position: relative;
+  left: -40px;
+  top: -10px;
+}
+
+.point .num {
+  font-size: 100px;
+  color: #002850;
+}
+
+.media_content_ttl {
+  font-size: 20px;
+  color: #000000;
+  text-align: right;
+  margin: 10px 0;
+}
+
+.media_content_head .media_content_ttl {
+  color: #000000;
+}
+
+.top_catch_sec {
+  position: relative;
+  background: #fff;
+}
+
+.top_catch_sec::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -190px;
+  width: 100%;
+  height: 110px;
+  background: #fff;
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+  z-index: 0;
+}
+
+.top-section.top_method {
+  padding: 80px 0;
+}
+
+.top-section.top_method h2 {
+ text-align: center;
+ margin-bottom: 40px;
+ font-size: 40px;
+}
+
+.method-bg{
+  background-color: #f5f5f5;
+  padding-top: 80px;
+  padding-bottom: 50px;
+}
+
+.oreng {
+ color: #f39800;
+ font-size: 80px;
+ font-weight: 500;
+}
+
+.blue {
+  color: #002850;
+  font-size: 80px;
+  font-weight: 500;
+  } 
+/*=========================
+ここにmargin-right: 0;入れた
+========================*/
+.method_media {
+  display: flex;
+  align-items: flex-start;
+  gap: 50px;
+  max-width: 1200px;
+  margin-right: calc(50% - 50vw);
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.method_media .media_img_wrap {
+  width: 60%;
+  flex-shrink: 0;
+}
+
+.method_media img {
+  width: 100%;
+  height: auto;
+}
+
+.media_content_plain {
+  width: 40%;
+}
+
+h2 {
+  text-align: center;
+}
+
+h2.method_ttl {
+  margin: 0;
+}
+/*========================
+ここをwidth: 100%;にした
+=======================*/
+.method_ttl {
+  display: block;
+  width: 100%;
+  margin-left: calc(50% - 50vw);
+  position: relative;
+
+  background-color: #002850;
+  color: #fff;
+  font-size: 100px;
+  font-family: noto serif jp, serif;
+  padding: 40px 0;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+}
+
+.method_ttl::after {
+  content: "◆";
+  position: absolute;
+  left: 50%;
+  top: 90%;
+  transform: translate(-50%, -50%);
+  font-size: 50px;
+  color: #002850;
+}
+
+.method-title::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 8px;   
+  width: 100%;
+  height: 10px;  
+  background: #ffea2c;
+  z-index: -1;
+}
+
+.method-list {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 80px 0;
+  z-index: 1;
+}
+
+.method-grid-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+.method-grid-bg::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 100%;
+  
+  background-image: linear-gradient(
+    to right,
+    rgba(0,0,0,0.05) 1px,
+    transparent 1px
+  ),
+  linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.05) 1px,
+    transparent 1px
+  );
+
+  background-size: 19px 19px;
+  background-position: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+/*===========================
+gapを狭くした
+===========================*/
+.method-row {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 80px;
+}
+
+.method-row::before {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background-color: #fff;
+  border-radius: 50%;
+  left: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.method-row img {
+  width: 100px;
+  height: auto;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  margin-left: 15px;
+}
+
+.method-line {
+  width: 100px;
+  height: 2px;
+  background-color: #f39800;
+  position: relative;
+}
+
+.method-line::after {
+  content: "";
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  height: 20px;
+  width: 20px;
+  background-color: #f39800;
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.method-text {
+  display: flex;
+  align-items: center;
+  font-weight: 100;
+  gap: 50px;
+  position: relative;
+  top: 15px;
+}
+
+.method-label {
+  font-size: 20px;
+  font-family: noto serif jp, serif;
+  font-weight: 700;
+}
+
+.method-num {
+  font-size: 50px;
+  font-family: noto serif jp, serif;
+  font-weight: 800;
+  position: relative;
+  top: -10px;
+}
+
+.method-title {
+  font-size: 20px;
+  font-family: noto serif jp, serif;
+  font-weight: 1000;
+  position: relative;
+  top: 0px;
+}
+
+.btn_wrap {
+  margin-top: 20px;
+}
+
+/*==================================
+youtube
+==================================*/
+
+.top_youtube_sec {
+  position: relative;
+  background-color: #fff;
+  padding: 60px 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.top_youtube_wrap {
+  width: 100%;
+}
+
+.section-inner.layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.top_youtube_contents {
+  text-align: center;
+}
+
+/* 見出し */
+.top_youtube_contents .section_head .ttl1 {
+  font-size: 60px;
+  font-weight: 700;
+  color: #002850;
+  display: inline-block;
+  padding-bottom: 8px;
+  margin-bottom: 30px;
+}
+/*==================================
+gap変えた
+==================================*/
+/* カードリスト（3カラム） */
+.column3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 300px);
+  justify-content: center;
+  gap: 20px;
+}
+
+/*===============================
+borderを消した
+
+.column3_item:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}消した
+
+.column3_item::afterを作る（白いカバー）
+===============================*/
+/* 各アイテム全体 */
+.column3_item {
+  position: relative;
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.column3_item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0);
+  transition: background 0.25s ease;
+  pointer-events: none;
+}
+
+.column3_item:hover::after {
+  background: rgba(255,255,255,0.25);
+}
+
+.column3_item a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+}
+
+/* サムネ上のラベル（view数） */
+.column3_item_head {
+  position: static;
+  top: -20px;
+  left: 10px;
+  z-index: 2;
+}
+/*=============================
+名前をHTMLに合わせる
+=============================*/
+.column3_item_head .view {
+  background-color: #002850;
+  color: #fff;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+/*============================
+paddingを入れて高さを出す
+transformｄ高さを出す
+=============================*/
+/* サムネ部分 */
+.column3_item_img_wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;/*16/10にして高さを少し増やす*/
+  overflow: hidden;
+}
+/*============================
+imgの幅を変えた
+============================*/
+.column3_item_img_wrap img {
+  width: 90%;
+  height: auto;
+  object-fit: cover;
+}
+
+/*============================
+位置を変える
+============================*/
+/* 日付 */
+.column3_item time {
+  display: block;
+  font-size: 13px;
+  color: #666;
+  margin: 20px 0 4px;
+}
+/*=============================
+transformを入れて上に引っ張る
+=============================*/
+/* タイトル */
+.column3_item_ttl {
+  font-size: 15px;
+  font-weight: 700;
+  color: #002850;
+  line-height: 1.6;
+  padding: 0 10px 16px;
+  transition: color 0.2s ease;
+}
+/*===========================
+.column3_item:hover .column3_item_ttl {
+  color: #0066cc;
+}消した
+===========================*/
+
+.btntype03 {
+  display: inline-block;
+  padding: 12px 28px;
+  border: 2px solid #002850;
+  border-radius: 50px;
+  color: #002850;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease;
+  transform: translateX(-350px);
+}
+
+.btntype03:hover {
+  background-color: #002850;
+  color: #fff;
+}
+
+/* 中央寄せ */
+.taC {
+  text-align: center;
+}
+
+.top_youtube_sec {
+  position: relative;
+  background-color: #fff;
+  padding: 60px 0;
+  overflow: hidden;
+}
+
+/* 左上 */
+.top_youtube_sec::before {
+  content: "";
+  position: absolute;
+
+  width: 180px;
+  height: 180px;
+
+  background: #e66108;
+  border-radius: 50%;
+
+  top: 120px;
+  left: 0;
+
+  z-index: -1;
+}
+
+/* 右下 */
+.top_youtube_sec::after {
+  content: "";
+  position: absolute; 
+
+  width: 500px;
+  height: 500px;
+
+  background: #e66108;
+  border-radius: 50%;
+
+  bottom: 10px;
+  right: -5px;
+
+  z-index: -1;
+}
+/*=============================
+お問い合わせ
+=============================*/
+.contact img {
+  width: 60%;
+  height: auto;
+  display: block;
+  margin: 60px auto;
+}
+
+/*=============================
+footerバー*/
+
+.footer-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  background-color: rgba(16,16,16,0.8);
+  z-index: 99; 
+}
+/*=====================
+中のバーの高さを変えた
+height: 90px;
+=====================*/
+.footer-bar a,
+.footer-bar .tel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 90px;
+}
+/*=========================
+たぶん中の数字変えた
+=========================*/
+.footer-bar > * {
+  transform: translateX(20px);
+}
+
+/*=================================
+font-weight: 700;入れた
+gapとかの数字変えた
+==================================*/
+.footer-bar .line {
+  width: 30%;
+  background: #07bd2f;
+  color: #fff;
+  font-size: clamp(10px, 2.5vw, 25px);
+  font-weight: 700;
+  justify-content: flex-start;
+  padding-left: 40px;
+  gap: 30px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-decoration: none;
+}
+/*=================================
+font-weight: 700;入れた
+==================================*/
+.footer-bar .web {
+  width: 30%;
+  background: #002850;
+  color: #fff;
+  font-size: clamp(10px, 2.5vw, 25px);
+  font-weight: 700;
+  text-decoration: none;
+}
+/*=================================
+font-weight: 700;入れた
+少し大きさ変えた
+==================================*/
+.phone-number {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 28px; 
+  font-weight: 700;
+}
+
+.web-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-bar .line img {
+  width: 60px;
+  height: auto;
+
+  transform: translateX(-5px);
+}
+
+.web-text {
+  width: 70px;
+  height: auto;
+
+  transform: translateY(3px) translateX(15px);
+}
+
+.phone-text {
+  width: 40px;
+  height: auto;
+}
+/*=============================
+justify-content: flex-start;
+に変えた
+============================*/
+.footer-bar .tel {
+  width: 40%;
+  height: 70%;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  text-align: left;
+  box-sizing: border-box;
+  padding: 0 50px;
+  align-items: flex-start;
+  position: relative;
+  top: 10px;
+}
+/*=================================
+footer*/
+
+.footer {
+  background-color: #a6c8e0;
+  color: black;
+  padding: 60px;
+  border-top: 5px solid #002850;
+}
+
+/*=================================
+margin: 0 50px;
+にした
+=================================*/
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 50px;
+  padding: 0 5px 40px;
+}
+/*================================
+gapで間を狭くした
+justify-content: flex-start;に変えた
+================================*/
+.footer-top {
+  display: flex;
+  gap: 100px;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+/*=========================
+ .footer-leftに
+
+margin-top: -20px;
+ を入れた
+ ========================*/
+.footer-left {
+  min-width: 300px;
+  margin-top: -20px;
+}
+
+.footer-logo {
+  width: 280px;
+  margin-bottom: -5px;
+}
+/*===========================
+.google-mapと.footer-linksに
+
+margin-top: 20px;
+flex-shrink: 0;を入れた
+max-width: 100%;消した
+===========================*/
+.google-map {
+  width: 300px;
+  flex-shrink: 0;
+  margin-top: 120px;
+}
+
+.google-map iframe {
+  width: 100%;
+  height: 350px;
+}
+
+/*==============================
+flex-shrink: 0;
+を入れた
+==============================*/
+
+.footer-links {
+  min-width: 300px;
+  margin-top: 120px;
+  flex-shrink: 0;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  column-count: 2;
+  column-gap: 40px;
+}
+
+.footer-links-img {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.footer-links-img img {
+  width:  280px;
+  height: auto;
+  display: block;
+  position: relative;
+  top: -20px;
+}
+
+.footer-links li {
+  break-inside: avoid;
+  margin-bottom: 10px;
+}
+
+.footer-links li:nth-child(8) {
+  break-after: column;
+}
+
+.footer-links a {
+  display: block;
+  white-space: nowrap;
+  color: #000000;
+  text-decoration: none;
+  font-size: 15px;
+  padding-left: 30px;
+  position: relative;
+}
+
+.footer-links li.level-2 {
+  margin-left: 20px;
+}
+
+.footer-links li.level-3 {
+  margin-left: 40px;
+}
+/*===========================
+しかくのボタン
+==========================*/
+.footer-links a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  border: 2px solid #000000;
+  border-radius: 5px;
+}
+
+/*==============================
+▼　▶
+==============================*/
+
+.footer-links a::after {
+  content: "▼";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  text-align: center;
+  line-height: 20px;
+  font-size: 10px;
+  color: #000000;
+}
+
+.footer-links li.arrow-right a::after {
+  content: "▶";
+}
+
+.footer-links li.arrow-down a::after {
+  content: "▼";
+}
+/*============================== 
+ボタン
+===============================*/
+.btntype03 {
+  display: inline-block;
+  background: #002850;
+  color: #fff;
+  text-decoration: none;
+  position: relative;
+
+  padding: 10px 80px;
+  border-radius: 60px; /* 横長の●形 */
+  border: 2px solid #002850;
+  
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btntype03::after {
+  content: ">";
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+  font-size: 15px;                                  
+  color: #002850;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 60%;
+}
+
+.btntype03:hover {
+  background-color: #fff;
+  color: #002850;
+}
+
+.btntype03:hover::after {
+  background: #002850;
+  color: #fff;
+}
+
+.btn_02_wrap {
+  margin-top: 20px;
+  text-align: left;
+}
+
+.btntype04 {
+  display: inline-block;
+  background: #002850;
+  color: #fff;
+  text-decoration: none;
+  position: relative;
+
+  padding: 5px 60px;
+  border-radius: 60px; /* 横長の●形 */
+  border: 2px solid #002850;
+  
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btntype04::after {
+  content: ">";
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+  font-size: 15px;                                  
+  color: #002850;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 60%;
+}
+
+.btntype04:hover {
+  background-color: #fff;
+  color: #002850;
+}
+
+.btntype04:hover::after {
+  background: #002850;
+  color: #fff;
+}
+
+/*================================
+width: 100vw;
+margin-left: calc(50% - 50vw);
+を消して
+
+margin-left: -60px;
+margin-right: -60px;
+を入れて親のpaddingを打ち消した
+
+position: relative;
+top: 77px;
+で高さ調整してる
+===============================*/
+.footer-bottom {
+  background-color: #002850;
+  color: #fff;
+  text-align: center;
+
+  width: auto;
+  margin-left: -60px;
+  margin-right: -60px;
+
+  position: relative;
+  top: 77px;
+}
+
+.footer-bar-space {
+  height: 142px;
+}
+
+.tel-btn::after {
+  content: "";
+  position: absolute;
+  right: 60px;
+  top: 20%;
+  transform: translateY(0);
+  width: 50px;
+  height: 50px;
+  background: #fff;
+  color: #002850;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tel-btn::before {
+  content: "";
+  position: absolute;
+  right: 60px;
+  top: 50%;
+  transform: translateY(-35%) translateX(-20px) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid #000000;
+  border-left: 2px solid #000000;
+  z-index: 2;
+}
+
+.tel-btn:hover::after {
+  background: #002850;
+}
+
+.tel-btn:hover:before {
+  border-color: #fff;
+}
